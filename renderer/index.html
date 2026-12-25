@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+<title>ClipNest</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="v-main">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M4 14c0 3.3 3.6 6 8 6s8-2.7 8-6"/><path d="M12 3v11M8 10l4 4 4-4"/></svg></div>
+    <span>ClipNest</span>
+  </div>
+  <div class="tb-center"><div class="toast" id="toast" role="status" popover="manual"></div></div>
+  <button class="icon-btn" id="themeBtn"></button>
+</header>
+
+<main class="cn-main" id="main">
+  <section class="cn-left">
+    <div class="url-row">
+      <label class="search url-box">
+        <svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+        <input id="url" placeholder="Dán link YouTube, TikTok" spellcheck="false" autocomplete="off">
+      </label>
+      <button class="btn" id="pasteBtn" title="Dán link từ bộ nhớ tạm"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Dán</button>
+      <button class="btn primary" id="addBtn" title="Thêm vào danh sách (Enter)"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thêm</button>
+    </div>
+
+    <div class="list-head">
+      <label class="tick pick" id="pickAllBox" title="Chọn tất cả"><input type="checkbox" id="pickAll"><span class="box"></span></label>
+      <b>Danh sách tải</b><span id="listCount"></span><span class="grow"></span>
+      <span class="list-acts" id="pickBar" hidden>
+        <span class="pick-n">Đã chọn <b id="pickN">0</b></span>
+        <button class="btn" id="pickNone">Bỏ chọn</button>
+        <button class="btn danger-fill" id="pickDel" title="Xoá các mục đã chọn khỏi danh sách (file vẫn còn)"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Xoá</button>
+      </span>
+      <span class="list-acts" id="normalActs">
+        <button class="btn" id="clearDoneBtn" title="Bỏ các mục đã tải khỏi danh sách (file vẫn còn)">Xoá đã tải</button>
+        <button class="icon-btn" id="clearAllBtn" title="Xoá hết danh sách"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
+      </span>
+    </div>
+    <div class="rows" id="rows"></div>
+
+    <div class="cfg">
+      <div class="cfg-title">Nơi lưu</div>
+      <div class="dir-row">
+        <span class="site-tag yt"></span>
+        <button class="dir-btn" id="dirYoutube" data-site="youtube"></button>
+        <button class="icon-btn" data-open="youtube" title="Mở thư mục YouTube"></button>
+      </div>
+      <div class="dir-row">
+        <span class="site-tag tt"></span>
+        <button class="dir-btn" id="dirTiktok" data-site="tiktok"></button>
+        <button class="icon-btn" data-open="tiktok" title="Mở thư mục TikTok"></button>
+      </div>
+      <div class="cfg-opts">
+        <div class="fld"><div class="cfg-title">Định dạng</div><select id="fmtSel"><option value="video">Video MP4</option><option value="audio">Âm thanh MP3</option></select></div>
+        <div class="fld"><div class="cfg-title">Chất lượng</div><select id="qSel"></select></div>
+      </div>
+      <button class="btn primary dl-all" id="dlAll"></button>
+    </div>
+  </section>
+
+  <div class="splitter" id="splitter" title="Kéo để đổi bề rộng, nhấp đúp về mặc định"></div>
+
+  <section class="cn-web">
+    <div class="web-bar">
+      <div class="web-tabs" id="webTabs">
+        <button data-tab="youtube"><span class="site-ico yt"></span>YouTube</button>
+        <button data-tab="tiktok"><span class="site-ico tt"></span>TikTok</button>
+      </div>
+      <button class="icon-btn" id="wBack" title="Quay lại (Alt+←)"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="icon-btn" id="wFwd" title="Tiến tới (Alt+→)"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="icon-btn" id="wReload" title="Tải lại trang (F5)"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+      <button class="icon-btn" id="wHome" title="Trang chủ"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/></svg></button>
+      <span class="grow"></span>
+      <button class="btn primary" id="wAdd" title="Thêm clip đang xem vào danh sách"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thêm clip này</button>
+    </div>
+    <div class="web-host" id="webHost"><div class="web-ph" id="webPh"><i class="spin"></i>Đang mở…</div></div>
+  </section>
+</main>
+
+<footer class="status">
+  <span id="stLeft"></span>
+  <span id="stSave"></span>
+  <span class="right" id="stRight"></span>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<dialog class="dlg" id="modal">
+  <div class="dlg-body">
+    <div class="dlg-head">
+      <div class="dlg-ico" id="mIco"></div>
+      <div><h2 id="mTitle"></h2><p class="dlg-msg" id="mMsg"></p></div>
+    </div>
+    <div id="mExtra"></div>
+    <div class="dlg-acts"><button class="btn" id="mNo">Huỷ</button><button class="btn primary" id="mOk">Đồng ý</button></div>
+  </div>
+</dialog>
+
+<dialog class="dlg pl-dlg" id="plDlg">
+  <div class="dlg-body">
+    <div class="pl-head" id="plHead"></div>
+    <div class="pl-tools"><label class="check"><input type="checkbox" id="plAll" checked> Chọn tất cả</label></div>
+    <div class="pl-list" id="plList"></div>
+    <div class="dlg-acts"><button class="btn" id="plNo">Huỷ</button><button class="btn primary" id="plOk"></button></div>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
